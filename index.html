@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Miguel Tavares — Portfolio</title>
+<link rel="preload" href="fonts/Montserrat-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/Poppins-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* VOICE: quiet, documentary, confident — the work speaks, the page frames it.
+   IDEA: a darkroom contact sheet — film strips, frame numbers, a red safelight.
+   PICTURE: a running film strip of frames with the showreel as the lead frame.
+   COLOUR and TYPE: carbon black, silver-paper white, one safelight red; Montserrat for headings, Poppins for all other text.
+   LAYOUT: full-bleed bands; strip hero, films grid, series contact sheets, about, contact. */
+@font-face{font-family:Montserrat;src:url(fonts/Montserrat-SemiBold.woff2) format('woff2');font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:Montserrat;src:url(fonts/Montserrat-Bold.woff2) format('woff2');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:Montserrat;src:url(fonts/Montserrat-ExtraBold.woff2) format('woff2');font-weight:800;font-style:normal;font-display:swap}
+@font-face{font-family:Poppins;src:url(fonts/Poppins-Light.woff2) format('woff2');font-weight:300;font-style:normal;font-display:swap}
+@font-face{font-family:Poppins;src:url(fonts/Poppins-Regular.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:Poppins;src:url(fonts/Poppins-Medium.woff2) format('woff2');font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:Poppins;src:url(fonts/Poppins-SemiBold.woff2) format('woff2');font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:Poppins;src:url(fonts/Poppins-Italic.woff2) format('woff2');font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:Poppins;src:url(fonts/Poppins-LightItalic.woff2) format('woff2');font-weight:300;font-style:italic;font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#efede8,#0e0e0d);--ink:light-dark(#121211,#ecebe6);--mute:light-dark(#5d5b56,#9a978f);--line:light-dark(#d2cfc7,#2a2927);--film:#0b0b0a;--paper:#ecebe6;--red:#d0311f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.65 Poppins,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.logo{font-family:Montserrat,system-ui,sans-serif}
+h1,h2,h3{font-weight:700;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(32px,5vw,52px);letter-spacing:-.01em}
+em,.cap{font-family:Poppins,system-ui,sans-serif;font-style:italic;font-weight:300}
+a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.scroll{overflow-x:auto}html{scroll-padding-top:72px;scroll-behavior:smooth}
+.note{font-size:13px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:12px max(5vw,16px)}
+.logo{font-weight:800;text-decoration:none;display:flex;align-items:center;gap:10px;margin-right:auto}
+.logo i{width:10px;height:10px;border-radius:50%;background:var(--red);box-shadow:0 0 12px var(--red)}
+.nav nav{display:flex;gap:4px;flex-wrap:wrap}
+.nav nav a{text-decoration:none;padding:10px 12px;border-radius:2px;font-size:15px;color:var(--mute)}
+.nav nav a:hover{color:var(--ink);background:var(--line)}
+.lang{display:flex;border:1px solid var(--line);border-radius:2px;overflow:hidden}
+.lang button{min-height:40px;min-width:46px;border:0;background:none;font-size:14px;font-weight:600;color:var(--mute)}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+</style>
+<header class="nav"><div class="wrap">
+  <a class="logo" href="#top"><i></i>Miguel Tavares</a>
+  <nav><a href="#films" data-i="n1"></a><a href="#photography" data-i="n2"></a><a href="#models">3D</a><a href="#web">Web</a><a href="#about" data-i="n3"></a><a href="#contact" data-i="n4"></a></nav>
+  <div class="lang" role="group" aria-label="Language / Idioma"><button data-l="pt" aria-pressed="true">PT</button><button data-l="en" aria-pressed="false">EN</button></div>
+</div></header>
+
+<style>
+.hero{background:var(--film);color:var(--paper);padding-bottom:0}
+.hero .intro{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:end}
+.hero h1{font-size:clamp(36px,6.2vw,78px);letter-spacing:-.02em;line-height:.95}
+.hero h1 span{display:block;font-family:Poppins,sans-serif;font-size:max(16px,.3em);letter-spacing:0;line-height:1.4;margin-top:16px;color:#bdbab2;font-weight:400}
+.hero p{color:#bdbab2;max-width:46ch;margin:0}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 20px;border-radius:2px;border:1px solid #4a4844;background:none;text-decoration:none;font-weight:600}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}
+.strip{margin-top:clamp(28px,4vw,56px);background:#050505;padding:22px 0;position:relative;overflow:hidden}
+.strip::before,.strip::after{content:"";position:absolute;left:0;right:0;height:12px;background:repeating-linear-gradient(90deg,transparent 0 14px,#2b2a27 14px 26px)}
+.strip::before{top:5px}.strip::after{bottom:5px}
+.track{display:flex;gap:10px;width:max-content;animation:run 70s linear infinite}
+.strip:hover .track{animation-play-state:paused}
+@keyframes run{to{transform:translateX(-50%)}}
+.frame{position:relative;width:clamp(220px,28vw,360px);aspect-ratio:3/2;flex:none;border:0;padding:0;background:#111;overflow:hidden}
+.frame svg{position:absolute;inset:0;width:100%;height:100%}
+.frame b{position:absolute;left:8px;bottom:6px;font:500 11px/1 Poppins,sans-serif;color:#e7a11a;letter-spacing:.05em;opacity:.85}
+.frame.reel{width:clamp(300px,42vw,540px)}
+.play{position:absolute;inset:0;display:grid;place-items:center}
+.play span{width:84px;height:56px;border-radius:2px;background:var(--red);display:grid;place-items:center;box-shadow:0 8px 30px #0008;transition:transform .2s}
+.frame:hover .play span{transform:scale(1.08)}
+.play span::after{content:"";border-left:18px solid #fff;border-block:11px solid transparent;margin-left:5px}
+.reel .lbl{position:absolute;left:14px;top:12px;font-weight:700;font-size:14px;background:#000a;padding:4px 10px;border-radius:4px}
+@media(max-width:760px){.hero .intro{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band hero" id="top">
+  <div class="wrap intro">
+    <h1><b data-i="h1" style="font-weight:inherit"></b><span data-i="h1s"></span></h1>
+    <div>
+      <p data-i="hp"></p>
+      <div class="cta"><a class="btn red" href="#films" data-i="c1"></a><a class="btn" href="#photography" data-i="c2"></a><a class="btn" href="#models" data-i="c3"></a></div>
+    </div>
+  </div>
+  <div class="strip" aria-label="Selected frames"><div class="track" id="track"></div></div>
+</section>
+
+<style>
+.head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.head p{margin:8px 0 0;color:var(--mute);max-width:56ch}
+.films{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr));gap:28px 24px}
+.film{border:0;padding:0;background:none;text-align:left;display:block;width:100%}
+.film .frame{width:100%;aspect-ratio:16/9;border-radius:4px}
+.film .frame .play span{width:68px;height:46px}
+.film h3{font-size:22px;margin:14px 0 4px}
+.meta{display:flex;gap:6px 14px;flex-wrap:wrap;font-size:14px;color:var(--mute)}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;border:1px solid var(--line);margin-top:14px}
+.film .tag+h3{margin-top:8px}
+.meta .dur{white-space:nowrap;color:var(--red);font-weight:600}
+</style>
+<section class="band" id="films"><div class="wrap">
+  <div class="head"><div><h2 data-i="fh"></h2><p data-i="fp"></p></div>
+  <span class="note" data-i="fn"></span></div>
+  <div class="films" id="films-grid"></div>
+</div></section>
+
+<style>
+#photography{background:light-dark(#e3e0d9,#151514)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
+.tabs button{min-height:44px;padding:0 18px;border-radius:2px;border:1px solid var(--line);background:var(--bg);font-size:15px}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.series{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.8fr);gap:clamp(20px,4vw,56px);padding:28px 0;border-top:1px solid var(--line)}
+.series[hidden]{display:none}
+.series h3{font-size:clamp(26px,3vw,36px)}
+.series .cap{font-size:17px;color:var(--mute);margin:8px 0 14px}
+.series p{margin:0 0 10px;max-width:46ch}
+.sheet{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;background:var(--film);padding:10px;border-radius:3px}
+.sheet .frame{width:100%;cursor:zoom-in}
+.sheet .frame.w{grid-column:span 2;aspect-ratio:auto}
+@media(max-width:760px){.series{grid-template-columns:minmax(0,1fr)}.sheet{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+<section class="band" id="photography"><div class="wrap">
+  <div class="head"><div><h2 data-i="ph"></h2><p data-i="pp"></p></div>
+</div>
+  <div class="tabs" id="tabs" role="group" aria-label="Filter series"></div>
+  <div id="series"></div>
+</div></section>
+
+<style>
+.models{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:24px}
+.models{grid-template-columns:repeat(auto-fill,minmax(min(100%,400px),1fr))!important}
+.mstage{position:relative;aspect-ratio:16/10;cursor:zoom-in;border:0;padding:0;width:100%;display:block;border-radius:6px;overflow:hidden;background:radial-gradient(circle at 50% 38%,#3a3936,#0b0b0a 72%)}
+.mstage model-viewer,.mstage svg{position:absolute;inset:0;width:100%;height:100%;--poster-color:transparent}
+.spin{transform-origin:150px 150px;animation:spin 14s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.mstage .hint{position:absolute;left:10px;bottom:8px;font-size:12px;color:#bdbab2;background:#000a;padding:3px 8px;border-radius:4px}
+.models h3{font-size:20px;margin:12px 0 2px}
+</style>
+<section class="band" id="models"><div class="wrap">
+  <div class="head"><div><h2 data-i="mh"></h2><p data-i="mp"></p></div></div>
+  <div class="models" id="models-grid"></div>
+</div></section>
+
+<style>
+.web{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:start}
+.browser{background:#1c1c1b;border-radius:4px;overflow:hidden;box-shadow:0 20px 50px #0004}
+.browser .bar{display:flex;gap:6px;align-items:center;padding:10px 12px;background:#2a2927}
+.browser .bar i{width:10px;height:10px;border-radius:50%;background:#555}
+.browser .bar span{margin-left:10px;font-size:13px;color:#aaa;background:#1c1c1b;padding:2px 12px;border-radius:2px}
+.browser .view{height:min(70vh,620px);overflow-y:auto;background:#fff}
+.browser img{display:block;width:100%;height:auto}
+.web ul{padding-left:1.1em;margin:14px 0 0}.web li{margin:4px 0}
+@media(max-width:760px){.web{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="web" style="background:light-dark(#e3e0d9,#151514)"><div class="wrap">
+  <div class="head"><div><h2>Web design</h2><p data-i="wp"></p></div></div>
+  <div class="web">
+    <div class="browser"><div class="bar"><i></i><i></i><i></i><span>clotheit — one page</span></div><div class="view" tabindex="0" aria-label="ClotheIt website, scrollable"><img src="media/clotheit-site.jpg" alt="ClotheIt one-page website design"></div></div>
+    <div>
+      <h3 style="font-size:28px">ClotheIt</h3>
+      <div class="cap" style="font-size:17px;color:var(--mute);margin:8px 0 12px" data-i="wc"></div>
+      <p data-i="wt"></p>
+      <ul data-i="wl"></ul>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(24px,5vw,72px);align-items:center}
+.portrait{aspect-ratio:4/5;background:var(--film);position:relative;border-radius:3px;overflow:hidden}
+.portrait svg{position:absolute;inset:0;width:100%;height:100%}
+.about p{max-width:60ch}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px;margin-top:26px;padding-top:22px;border-top:1px solid var(--line)}
+.facts dt{font-size:13px;color:var(--mute)}.facts dd{margin:2px 0 0;font-weight:600}
+@media(max-width:760px){.about{grid-template-columns:minmax(0,1fr)}.portrait{max-width:420px}}
+</style>
+<section class="band" id="about"><div class="wrap about">
+  <div class="portrait" id="portrait"></div>
+  <div>
+    <h2 data-i="ah"></h2>
+    <p data-i="a1"></p>
+    <p data-i="a2"></p>
+    <p data-i="a3"></p>
+    <dl class="facts">
+      <div><dt data-i="f1"></dt><dd>ISTEC · Lumiar</dd></div>
+      <div><dt data-i="f2"></dt><dd data-i="f2v"></dd></div>
+      <div><dt data-i="f3"></dt><dd data-i="f3v"></dd></div>
+      <div><dt data-i="f4"></dt><dd data-i="f4v"></dd></div>
+    </dl>
+  </div>
+</div></section>
+
+<style>
+.contact{background:var(--film);color:var(--paper)}
+.contact h2{font-size:clamp(34px,5.6vw,66px)}
+.contact .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start;margin-top:26px}
+.mail{font-size:clamp(18px,2.4vw,26px);font-weight:600;overflow-wrap:anywhere}
+.links{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+form{display:grid;gap:12px}
+label{font-size:14px;color:#bdbab2}
+input,textarea{width:100%;font:16px Poppins,sans-serif;color:var(--paper);background:#1a1a19;border:1px solid #3a3936;border-radius:6px;padding:12px;margin-top:4px}
+textarea{min-height:120px;resize:vertical}
+.copied{font-size:14px;color:#e7a11a;min-height:1.4em}
+footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:56px;padding-top:20px;border-top:1px solid #2a2927;font-size:13px;color:#8e8b84}
+@media(max-width:760px){.contact .row{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band contact" id="contact"><div class="wrap">
+  <h2 data-i="kh"></h2>
+  <div class="row">
+    <div>
+      <p style="color:#bdbab2;max-width:44ch" data-i="kp"></p>
+      <div class="mail">migueltav2007@gmail.com</div>
+      <div class="links">
+        <button class="btn red" id="copy" data-i="kc"></button>
+      </div>
+    </div>
+    <form id="form">
+      <label><span data-i="kn"></span><input id="f-name" autocomplete="name" required></label>
+      <label><span data-i="km"></span><textarea id="f-msg" required></textarea></label>
+      <button class="btn red" type="submit" style="justify-self:start" data-i="ks"></button>
+      <div class="copied" id="status" aria-live="polite"></div>
+    </form>
+  </div>
+  <footer><span>© 2026 Miguel Tavares</span><span data-i="ft"></span></footer>
+</div></section>
+
+<style>
+.lb{position:fixed;inset:0;z-index:50;background:#000e;display:none;place-items:center;padding:56px 16px 24px}
+.lb.on{display:grid}
+.lb .stage{width:min(1100px,100%);aspect-ratio:3/2;max-height:78vh;position:relative;background:#111}
+.lb .stage.wide{aspect-ratio:16/9}
+.lb .stage:has(img){background:none}
+.lb .stage svg,.lb .stage video,.lb .stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.lb .cap{color:#d8d5ce;margin-top:12px;font-size:18px;text-align:center}
+.lb .x,.lb .pv,.lb .nx{position:absolute;width:48px;height:48px;border-radius:2px;border:1px solid #555;background:#111c;color:#fff;font-size:22px}
+.lb .x{top:10px;right:12px}.lb .pv{left:12px;top:50%}.lb .nx{right:12px;top:50%}
+.lb .msg{position:absolute;inset:auto 0 16px;text-align:center;color:#bbb;font-size:14px}
+</style>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Viewer">
+  <button class="x" id="lb-x" aria-label="Close">×</button>
+  <button class="pv" id="lb-p" aria-label="Previous">‹</button>
+  <button class="nx" id="lb-n" aria-label="Next">›</button>
+  <div style="width:min(1100px,100%)"><div class="stage" id="lb-stage"></div><div class="cap" id="lb-cap"></div></div>
+</div>
+
+<script>
+{
+/* ======= EDIT YOUR CONTENT HERE =======
+   films: add  src:"films/my-film.mp4"  and  poster:"films/my-film.jpg"  to show real videos.
+   series photos: add  src:"photos/ivrea-01.jpg"  to each photo. Empty src = placeholder frame. */
+const films=[
+ {k:{pt:"Curta-metragem",en:"Short film"},t:"Vidas Entre Peças",y:2026,d:"10:54",r:"",x:{pt:"Primeira curta-metragem feita no curso.",en:"First short film made during the course."},hls:"media/films/vidas-entre-pecas/index.m3u8",poster:"media/films/vidas-entre-pecas.jpg"},
+ {k:{pt:"Curta-metragem",en:"Short film"},t:"Sala de Vidro",y:2026,d:"16:09",r:"",x:{pt:"Segunda curta-metragem feita no curso.",en:"Second short film made during the course."},hls:"media/films/sala-de-vidro/index.m3u8",poster:"media/films/sala-de-vidro.jpg"},
+ {k:{pt:"Animação 2D",en:"2D animation"},t:{pt:"Sardinhas — anúncio 2D",en:"Sardinhas — 2D commercial"},y:2026,d:"0:12",r:{pt:"Animação 2D · Composição",en:"2D animation · Compositing"},x:{pt:"Anúncio animado: uma sardinha salta do mar e acaba dentro da lata.",en:"Animated ad: a sardine leaps out of the sea and lands in the tin."},src:"media/sardinha-2d.mp4",poster:"media/sardinha-2d.jpg"},
+ {k:{pt:"Animação 3D",en:"3D animation"},t:{pt:"Monopoly — animação 3D",en:"Monopoly — 3D animation"},y:2026,d:"0:04",r:{pt:"Modelação · Animação · Render",en:"Modelling · Animation · Render"},x:{pt:"Dados a rolar num tabuleiro de Monopoly — modelado, iluminado e renderizado em 3D.",en:"Dice rolling across a Monopoly board — modelled, lit and rendered in 3D."},src:"media/monopoly-3d.mp4",poster:"media/monopoly-3d.jpg"}
+];
+const series=[
+ {id:"gulbenkian",t:"Jardins Gulbenkian",c:{pt:"Jardim Gulbenkian, Lisboa",en:"Gulbenkian Garden, Lisbon"},p:{pt:"Betão, água e verde: a arquitetura modernista do Museu Gulbenkian e o jardim à sua volta — lagos, caminhos, flores e patos.",en:"Concrete, water and green: the modernist architecture of the Gulbenkian Museum and the garden around it — lakes, paths, flowers and ducks."},photos:[{src:"media/photos/gulbenkian-01.jpg",th:"media/thumbs/gulbenkian-01.jpg"},{src:"media/photos/gulbenkian-02.jpg",th:"media/thumbs/gulbenkian-02.jpg"},{src:"media/photos/gulbenkian-03.jpg",th:"media/thumbs/gulbenkian-03.jpg"},{src:"media/photos/gulbenkian-04.jpg",th:"media/thumbs/gulbenkian-04.jpg"},{src:"media/photos/gulbenkian-05.jpg",th:"media/thumbs/gulbenkian-05.jpg"},{src:"media/photos/gulbenkian-06.jpg",th:"media/thumbs/gulbenkian-06.jpg"},{src:"media/photos/gulbenkian-07.jpg",th:"media/thumbs/gulbenkian-07.jpg"},{src:"media/photos/gulbenkian-08.jpg",th:"media/thumbs/gulbenkian-08.jpg"},{src:"media/photos/gulbenkian-09.jpg",th:"media/thumbs/gulbenkian-09.jpg"},{src:"media/photos/gulbenkian-10.jpg",th:"media/thumbs/gulbenkian-10.jpg"},{src:"media/photos/gulbenkian-11.jpg",th:"media/thumbs/gulbenkian-11.jpg"},{src:"media/photos/gulbenkian-12.jpg",th:"media/thumbs/gulbenkian-12.jpg"},{src:"media/photos/gulbenkian-13.jpg",th:"media/thumbs/gulbenkian-13.jpg"},{src:"media/photos/gulbenkian-14.jpg",th:"media/thumbs/gulbenkian-14.jpg"},{src:"media/photos/gulbenkian-15.jpg",th:"media/thumbs/gulbenkian-15.jpg"},{src:"media/photos/gulbenkian-16.jpg",th:"media/thumbs/gulbenkian-16.jpg"},{src:"media/photos/gulbenkian-17.jpg",th:"media/thumbs/gulbenkian-17.jpg"},{src:"media/photos/gulbenkian-18.jpg",th:"media/thumbs/gulbenkian-18.jpg"},{src:"media/photos/gulbenkian-19.jpg",th:"media/thumbs/gulbenkian-19.jpg"},{src:"media/photos/gulbenkian-20.jpg",th:"media/thumbs/gulbenkian-20.jpg"}]},
+ {id:"lisboa",t:{pt:"Lisboa — Parque das Nações e Quinta das Conchas",en:"Lisbon — Parque das Nações & Quinta das Conchas"},c:{pt:"Lisboa e Almada",en:"Lisbon and Almada"},p:{pt:"A luz dourada debaixo da Ponte Vasco da Gama, as árvores da Quinta das Conchas e um pôr do sol na Costa da Caparica.",en:"Golden-hour light under the Vasco da Gama Bridge, the trees of Quinta das Conchas and a sunset over Costa da Caparica."},photos:[{src:"media/photos/lisboa-01.jpg",th:"media/thumbs/lisboa-01.jpg"},{src:"media/photos/lisboa-02.jpg",th:"media/thumbs/lisboa-02.jpg"},{src:"media/photos/lisboa-03.jpg",th:"media/thumbs/lisboa-03.jpg"},{src:"media/photos/lisboa-04.jpg",th:"media/thumbs/lisboa-04.jpg"},{src:"media/photos/lisboa-05.jpg",th:"media/thumbs/lisboa-05.jpg"},{src:"media/photos/lisboa-06.jpg",th:"media/thumbs/lisboa-06.jpg"},{src:"media/photos/lisboa-07.jpg",th:"media/thumbs/lisboa-07.jpg"},{src:"media/photos/lisboa-08.jpg",th:"media/thumbs/lisboa-08.jpg"},{src:"media/photos/lisboa-09.jpg",th:"media/thumbs/lisboa-09.jpg"},{src:"media/photos/lisboa-10.jpg",th:"media/thumbs/lisboa-10.jpg"},{src:"media/photos/lisboa-11.jpg",th:"media/thumbs/lisboa-11.jpg"},{src:"media/photos/lisboa-12.jpg",th:"media/thumbs/lisboa-12.jpg"},{src:"media/photos/lisboa-13.jpg",th:"media/thumbs/lisboa-13.jpg"},{src:"media/photos/lisboa-14.jpg",th:"media/thumbs/lisboa-14.jpg"},{src:"media/photos/lisboa-15.jpg",th:"media/thumbs/lisboa-15.jpg"},{src:"media/photos/lisboa-16.jpg",th:"media/thumbs/lisboa-16.jpg"},{src:"media/photos/lisboa-17.jpg",th:"media/thumbs/lisboa-17.jpg"},{src:"media/photos/lisboa-18.jpg",th:"media/thumbs/lisboa-18.jpg"},{src:"media/photos/lisboa-19.jpg",th:"media/thumbs/lisboa-19.jpg"},{src:"media/photos/lisboa-20.jpg",th:"media/thumbs/lisboa-20.jpg"},{src:"media/photos/lisboa-21.jpg",th:"media/thumbs/lisboa-21.jpg"},{src:"media/photos/lisboa-22.jpg",th:"media/thumbs/lisboa-22.jpg"}]}
+];
+/* 3D models: renders as images; or add  glb:"models/x.glb"  for an interactive model. */
+const models=[
+ {t:{pt:"Rato de computador",en:"Computer mouse"},x:{pt:"Modelo de produto",en:"Product model"},tools:{pt:"Modelação 3D · Render",en:"3D modelling · Render"},src:"media/mouse-3d.jpg",th:"media/thumbs/mouse-3d.jpg"},
+ {t:{pt:"Engine Oil — anúncio 3D",en:"Engine Oil — 3D ad"},x:{pt:"Cartaz publicitário",en:"Advertising poster"},tools:{pt:"Modelo 3D · Composição",en:"3D model · Compositing"},src:"media/engine-oil-3d.jpg",th:"media/thumbs/engine-oil-3d.jpg"}
+];
+/* ====================================== */
+
+const T={
+pt:{n1:"Filmes",n2:"Fotografia",n3:"Sobre mim",n4:"Contacto",
+h1:"Olá, sou o Miguel Tavares",h1s:"Aluno de Desenvolvimento de Produtos Multimédia · ISTEC Lumiar",
+hp:"Aqui estão os trabalhos que fiz ao longo do curso: curtas-metragens, animação 2D e 3D, fotografia, modelação 3D e web design.",
+c1:"Ver os filmes",c2:"Fotografias",c3:"Modelos 3D",
+fh:"Filmes e animação",fp:"Duas curtas-metragens, uma animação 2D e uma animação 3D.",fn:"",
+ph:"Fotografia",pp:"Dois portfólios fotográficos feitos em Lisboa — clica numa imagem para a ver em grande.",
+mh:"Modelos 3D",mp:"Modelação, texturas, iluminação e render — clica para ver em grande.",
+wp:"Design de um site one-page — faz scroll dentro da janela para ver a página inteira.",
+wc:"Site one-page para uma loja de roupa",wt:"Layout e design visual de uma loja de roupa: destaque inicial com chamada para a ação, banners de categorias (masculino, feminino, novidades e saldos), grelhas de produtos e rodapé com contactos.",
+wl:"<li>Paleta creme e quente com títulos serifados</li><li>Navegação por categorias num só scroll</li><li>Grelhas de produtos para novidades e saldos</li>",
+ah:"Sobre mim",
+a1:"Sou o Miguel Tavares e estudo Desenvolvimento de Produtos Multimédia no ISTEC, no Lumiar. Desde pequeno que adoro videojogos, cinema e arte — e sempre tive vontade de criar os meus próprios jogos, não só de os jogar. Em criança fiz também parte dos escuteiros.",
+a2:"No secundário segui a área de Ciências. Quando terminei o 12.º ano, decidi mudar de rumo e entrar neste curso profissional no ensino superior.",
+a3:"Foi a minha primeira experiência num curso profissional e gostei muito: abriu-me horizontes e deu-me vontade de avançar para projetos cada vez mais criativos e ambiciosos. Neste portfólio reúno os trabalhos que fiz ao longo do curso.",
+f1:"Onde estudo",f2:"Curso",f2v:"Desenvolvimento de Produtos Multimédia",f3:"Interesses",f3v:"Videojogos · Cinema · Arte",f4:"Antes do curso",f4v:"Secundário em Ciências",
+kh:"Se me quiser contactar",kp:"Projetos, colaborações ou só um olá — escreve-me.",kc:"Copiar email",kn:"Nome",km:"Mensagem",ks:"Copiar mensagem",ft:"Feito em Lisboa.",
+all:"Todas as séries",fr:"fotografias",open:"Abrir",nov:"O vídeo ainda não foi adicionado.",copied:"Email copiado.",blocked:"Não foi possível copiar — seleciona o texto e copia à mão.",msg:"Mensagem copiada — cola-a no teu email e envia para ",to:"Para",from:"De"},
+en:{n1:"Films",n2:"Photography",n3:"About",n4:"Contact",
+h1:"Hi, I'm Miguel Tavares",h1s:"Multimedia Product Development student · ISTEC Lumiar",
+hp:"Here is the work I've made throughout my course: short films, 2D and 3D animation, photography, 3D modelling and web design.",
+c1:"Watch the films",c2:"Photographs",c3:"3D models",
+fh:"Films & animation",fp:"Two short films, one 2D animation and one 3D animation.",fn:"",
+ph:"Photography",pp:"Two photographic portfolios shot in Lisbon — click any frame to see it full size.",
+mh:"3D models",mp:"Modelling, texturing, lighting and render — click to see full size.",
+wp:"One-page website design — scroll inside the window to see the whole page.",
+wc:"One-page site for a fashion store",wt:"Layout and visual design for a clothing shop: hero with call to action, category banners (men, women, new arrivals and sales), product grids and a contact footer.",
+wl:"<li>Warm cream palette with serif headings</li><li>Category navigation in one scroll</li><li>Product grids for new arrivals and sales</li>",
+ah:"About me",
+a1:"I'm Miguel Tavares, and I study Multimedia Product Development at ISTEC in Lumiar, Lisbon. I've loved video games, film and art since I was a kid — and I've always wanted to make my own games, not just play them. As a child I was also a scout.",
+a2:"In secondary school I took the Sciences track. After finishing 12th grade, I changed direction and joined this professional higher-education course.",
+a3:"It was my first time on a professional course and I really enjoyed it: it opened my horizons and made me want to take on more creative and ambitious projects. This portfolio brings together the work I've made throughout the course.",
+f1:"Where I study",f2:"Course",f2v:"Multimedia Product Development",f3:"Interests",f3v:"Video games · Film · Art",f4:"Before the course",f4v:"Secondary school, Sciences",
+kh:"If you'd like to get in touch",kp:"Projects, collaborations or just a hello — write to me.",kc:"Copy email",kn:"Name",km:"Message",ks:"Copy message",ft:"Made in Lisbon.",
+all:"All series",fr:"frames",open:"Open",nov:"Video not added yet.",copied:"Email copied.",blocked:"Copy blocked — select the text and copy it manually.",msg:"Message copied — paste it into your email app and send it to ",to:"To",from:"From"}};
+let lang="pt";try{const l=localStorage.getItem("pf-lang");if(l==="en"||l==="pt")lang=l}catch(_){}
+const t=k=>T[lang][k];
+const L=v=>v&&typeof v==="object"&&!Array.isArray(v)&&("pt" in v)?v[lang]:v;
+
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let uid=0;
+const rnd=seed=>()=>((seed=Math.imul(seed^seed>>>15,seed|1)^(seed+Math.imul(seed^seed>>>7,seed|61)))>>>0)%1e4/1e4;
+function scene(seed,ratio=1.5){
+  const r=rnd(seed*7919+13),W=300,H=Math.round(W/ratio),id="g"+(uid++),hz=H*(.45+r()*.25),k=Math.floor(r()*4);
+  const sky=`<linearGradient id="${id}s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#${r()>.5?'d9d7d1':'8f8d88'}"/><stop offset="1" stop-color="#3a3937"/></linearGradient>`;
+  let shapes="";
+  if(k===0){for(let i=0;i<3+r()*4;i++){const x=r()*W,h=H*(.25+r()*.4),w=8+r()*10;shapes+=`<ellipse cx="${x+w/2}" cy="${hz-h+w*.6}" rx="${w*.45}" ry="${w*.55}" fill="#0c0c0c"/><rect x="${x}" y="${hz-h+w}" width="${w}" height="${h}" rx="${w/2}" fill="#0c0c0c"/>`}}
+  else if(k===1){for(let i=0;i<6;i++){const x=i*W/6+r()*20,h=H*(.2+r()*.5);shapes+=`<rect x="${x}" y="${hz-h}" width="${W/6-4}" height="${h+H}" fill="#${['1a1a19','2b2a28','111'][i%3]}"/><rect x="${x+8}" y="${hz-h+12}" width="10" height="16" fill="#cfccc4" opacity="${r()*.8}"/>`}}
+  else if(k===2){shapes=`<circle cx="${W*(.3+r()*.4)}" cy="${H*.48}" r="${H*.3}" fill="#151514"/><circle cx="${W*(.3+r()*.4)}" cy="${H*.48}" r="${H*.22}" fill="none" stroke="#bdbab2" stroke-width="2"/><path d="M0 ${H} L${W} ${H*.72} L${W} ${H}Z" fill="#0b0b0b"/>`}
+  else{shapes=`<path d="M${W*.1} ${hz} Q${W*.5} ${hz+30} ${W*.9} ${hz} L${W*.75} ${hz+22} L${W*.25} ${hz+22}Z" fill="#0d0d0d"/><line x1="${W*.5}" y1="${hz}" x2="${W*.5}" y2="${hz-H*.4}" stroke="#0d0d0d" stroke-width="3"/><path d="M0 ${hz+20} H${W} V${H} H0Z" fill="#4b4a47" opacity=".7"/>`}
+  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>${sky}<filter id="${id}n"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="${seed}"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="table" tableValues="0 .22"/></feComponentTransfer></filter><radialGradient id="${id}v"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".65"/></radialGradient></defs><rect width="${W}" height="${H}" fill="url(#${id}s)"/><rect y="${hz}" width="${W}" height="${H-hz}" fill="#242322"/>${shapes}<rect width="${W}" height="${H}" fill="url(#${id}v)"/><rect width="${W}" height="${H}" filter="url(#${id}n)"/></svg>`;
+}
+const media=(o,seed,ratio,lazy=1)=>o.src&&!o.v?`<img src="${esc(o.th||o.src)}" alt="${esc(o.t||o.cap||'')}" ${lazy?'loading="lazy"':''} style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">`:o.poster?`<img src="${esc(o.poster)}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">`:scene(seed,ratio);
+
+/* lightbox */
+const lb=document.getElementById("lb"),stage=document.getElementById("lb-stage"),cap=document.getElementById("lb-cap");
+let list=[],idx=0,lastFocus=null,hlsObj=null,hlsLib=null;
+function loadHls(){return hlsLib||(hlsLib=new Promise((ok,no)=>{const sc=document.createElement("script");sc.src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js";sc.onload=()=>ok(window.Hls);sc.onerror=no;document.head.appendChild(sc)}))}
+function playHls(v,url){
+  if(v.canPlayType("application/vnd.apple.mpegurl")){v.src=url;return}
+  loadHls().then(H=>{if(!v.isConnected)return;if(H&&H.isSupported()){hlsObj=new H();hlsObj.loadSource(url);hlsObj.attachMedia(v);hlsObj.on(H.Events.MANIFEST_PARSED,()=>v.play().catch(()=>{}))}else v.src=url}).catch(()=>{v.src=url})}
+function show(){const it=list[idx];stage.className="stage"+(it.v?" wide":"");
+  if(hlsObj){hlsObj.destroy();hlsObj=null}
+  if(it.v&&it.hls){stage.innerHTML=`<video ${it.poster?`poster="${esc(it.poster)}"`:""} controls autoplay playsinline></video>`;playHls(stage.querySelector("video"),it.hls)}
+  else if(it.v&&it.src)stage.innerHTML=`<video src="${esc(it.src)}" ${it.poster?`poster="${esc(it.poster)}"`:""} controls autoplay playsinline></video>`;
+  else if(it.v)stage.innerHTML=scene(it.seed,16/9)+`<div class="msg">${esc(t("nov"))}</div>`;
+  else if(it.src)stage.innerHTML=`<img src="${esc(it.src)}" alt="${esc(it.cap||it.t||'')}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain">`;
+  else stage.innerHTML=media(it,it.seed,1.5);
+  cap.textContent=it.cap||L(it.t)||"";}
+function open(l,i){list=l;idx=i;lastFocus=document.activeElement;lb.classList.add("on");show();document.getElementById("lb-x").focus()}
+function close(){lb.classList.remove("on");if(hlsObj){hlsObj.destroy();hlsObj=null}stage.innerHTML="";lastFocus?.focus()}
+const step=d=>{idx=(idx+d+list.length)%list.length;show()};
+document.getElementById("lb-x").onclick=close;document.getElementById("lb-p").onclick=()=>step(-1);document.getElementById("lb-n").onclick=()=>step(1);
+lb.addEventListener("click",e=>{if(e.target===lb)close()});
+addEventListener("keydown",e=>{if(!lb.classList.contains("on"))return;if(e.key==="Escape")close();if(e.key==="ArrowLeft")step(-1);if(e.key==="ArrowRight")step(1)});
+
+const tabs=document.getElementById("tabs"),box=document.getElementById("series");
+const cols=()=>innerWidth<=760?3:4;
+function wides(n){const c=cols(),e=(c-n%c)%c,set=new Set();for(let k=0;k<e;k++)set.add(Math.floor(k*n/e)+(k?1:0));return set}
+const renderSeries=()=>{box.innerHTML=all.map((s,si)=>{const W=wides(s.photos.length);return `<article class="series" data-id="${esc(s.id)}"><div><h3>${esc(s.t)}</h3><div class="cap">${esc(s.c)}</div><p>${esc(s.p)}</p><span class="note">${s.photos.length} ${esc(t("fr"))}</span></div><div class="sheet">${s.photos.map((p,pi)=>`<button class="frame${W.has(pi)?" w":""}" data-s="${si}" data-p="${pi}" aria-label="${esc(t("open"))} ${pi+1}">${media(p,p.seed,1.5)}<b>${pi+1}</b></button>`).join("")}</div></article>`}).join("");
+box.querySelectorAll(".sheet .frame").forEach(b=>b.onclick=()=>open(all[+b.dataset.s].photos,+b.dataset.p));
+const f=tabs.querySelector("[aria-pressed=true]")?.dataset.f;if(f&&f!=="all")box.querySelectorAll(".series").forEach(a=>a.hidden=a.dataset.id!==f)};
+let lastC=cols();addEventListener("resize",()=>{if(cols()!==lastC){lastC=cols();renderSeries()}});
+/* render (re-runs on language change) */
+let filmList,all,mList;
+function render(){
+filmList=films.map((f,i)=>({...f,v:1,seed:100+i,t:L(f.t),cap:`${L(f.t)} — ${f.y}`}));
+document.getElementById("films-grid").innerHTML=filmList.map((f,i)=>`<button class="film" data-i="${i}"><div class="frame">${media(f,f.seed,16/9)}<div class="play"><span></span></div><b>${String(i+1).padStart(2,"0")}A</b></div><span class="tag">${esc(L(f.k))}</span><h3>${esc(f.t)}</h3><div class="meta"><span>${esc(f.y)}</span><span class="dur">${esc(f.d)}</span><span>${esc(L(f.r))}</span></div><p style="margin:6px 0 0">${esc(L(f.x))}</p></button>`).join("");
+document.querySelectorAll(".film").forEach(b=>b.onclick=()=>open(filmList,+b.dataset.i));
+
+/* photo series */
+all=series.map((s,si)=>({...s,t:L(s.t),c:L(s.c),p:L(s.p),photos:(s.photos||Array.from({length:s.n},()=>({}))).map((p,pi,arr)=>({...p,seed:1000+si*50+pi,cap:`${L(s.t)} — ${pi+1}/${arr.length}`}))}));
+const cur=tabs.querySelector("[aria-pressed=true]")?.dataset.f||"all";
+tabs.innerHTML=`<button aria-pressed="${cur==="all"}" data-f="all">${esc(t("all"))}</button>`+all.map(s=>`<button aria-pressed="${cur===s.id}" data-f="${esc(s.id)}">${esc(s.t)}</button>`).join("");
+renderSeries();
+
+/* hero strip */
+const reel=filmList[3];
+const pick=[...all[0].photos.filter((_,i)=>i%3===0),...all[1].photos.filter((_,i)=>i%3===1)].slice(0,9).concat(models.map(m=>({...m,t:L(m.t)})));
+const one=`<button class="frame reel" aria-label="Play ${esc(reel.t)}">${media(reel,reel.seed,16/9)}<span class="lbl">▶ ${esc(reel.t)}</span><div class="play"><span></span></div></button>`+pick.map((p,i)=>`<div class="frame">${media(p,300+i,1.5)}<b>${12+i}  ▸ ${12+i}A</b></div>`).join("");
+const track=document.getElementById("track");track.innerHTML=one+one;
+track.querySelectorAll(".reel").forEach(b=>b.onclick=()=>open(filmList,filmList.indexOf(reel)));
+
+/* 3D models */
+const wire=`<svg viewBox="0 0 300 300" aria-hidden="true"><ellipse cx="150" cy="232" rx="92" ry="18" fill="none" stroke="#5a5853" stroke-dasharray="4 6"/><g class="spin" fill="none" stroke="#cfccc4" stroke-width="1.4" opacity=".8"><circle cx="150" cy="150" r="70"/><ellipse cx="150" cy="150" rx="70" ry="24"/><ellipse cx="150" cy="150" rx="24" ry="70"/><ellipse cx="150" cy="150" rx="52" ry="70"/></g><circle cx="150" cy="150" r="4" fill="#d0311f"/></svg>`;
+mList=models.map(m=>({...m,t:L(m.t),x:L(m.x),tools:L(m.tools),cap:L(m.t)}));
+document.getElementById("models-grid").innerHTML=mList.map((m,i)=>`<article>${m.glb?`<div class="mstage"><model-viewer src="${esc(m.glb)}" alt="${esc(m.t)}" camera-controls auto-rotate shadow-intensity="1"></model-viewer><span class="hint">Drag to rotate</span></div>`:`<button class="mstage" data-i="${i}" aria-label="Open ${esc(m.t)}">${m.src?media(m,500+i,1.6,0):wire}</button>`}<h3>${esc(m.t)}</h3><div class="meta"><span>${esc(m.x)}</span><span>${esc(m.tools)}</span></div></article>`).join("");
+document.querySelectorAll("#models-grid button.mstage").forEach(b=>b.onclick=()=>open(mList,+b.dataset.i));
+}
+tabs.onclick=e=>{const b=e.target.closest("button");if(!b)return;tabs.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));
+  box.querySelectorAll(".series").forEach(a=>a.hidden=b.dataset.f!=="all"&&a.dataset.id!==b.dataset.f);
+  try{localStorage.setItem("pf-tab",b.dataset.f)}catch(_){}};
+
+if(models.some(m=>m.glb)){const sc=document.createElement("script");sc.type="module";sc.src="https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js";document.head.appendChild(sc)}
+
+function setLang(l){lang=l;document.documentElement.lang=l;
+  document.querySelectorAll("[data-i]").forEach(e=>{if(e.dataset.i in T[l])e.innerHTML=T[l][e.dataset.i]});
+  document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===l));
+  render();try{localStorage.setItem("pf-lang",l)}catch(_){}}
+document.querySelectorAll(".lang button").forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+setLang(lang);
+try{const t=localStorage.getItem("pf-tab");const b=t&&tabs.querySelector(`[data-f="${CSS.escape(t)}"]`);if(b)b.click()}catch(_){}
+document.getElementById("portrait").innerHTML=`<img src="media/thumbs/${"lisboa-22.jpg"}" alt="Vasco da Gama Bridge at sunset" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">`;
+
+/* contact */
+const status=document.getElementById("status"),mail="migueltav2007@gmail.com";
+async function copy(txt,ok){try{await navigator.clipboard.writeText(txt);status.textContent=ok}catch(_){status.textContent=t("blocked")}}
+document.getElementById("copy").onclick=()=>copy(mail,t("copied"));
+document.getElementById("form").addEventListener("submit",e=>{e.preventDefault();
+  const n=document.getElementById("f-name").value.trim(),m=document.getElementById("f-msg").value.trim();
+  copy(`${t("to")}: ${mail}\n${t("from")}: ${n}\n\n${m}`,t("msg")+mail+".")});
+}
+</script>
+</body>
+</html>
